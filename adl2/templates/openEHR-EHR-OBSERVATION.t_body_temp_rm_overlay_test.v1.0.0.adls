@@ -1,0 +1,56 @@
+template (adl_version=2.4.0; rm_release=1.1.0)
+	openEHR-EHR-OBSERVATION.t_body_temp_rm_overlay_test.v1.0.0
+
+specialize
+	openEHR-EHR-OBSERVATION.body_temp_test.v1
+
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	original_author = <
+		["name"] = <"Thomas Beale">
+		["organisation"] = <"openEHR Foundation <http://www.openEHR.org>">
+		["date"] = <"2026-11-30">
+	>
+	copyright = <"Copyright © 2026 openEHR Foundation <http://www.openEHR.org>">
+	licence = <"Creative Commons CC-BY-SA <https://creativecommons.org/licenses/by-sa/3.0/>">
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"Test template for the rm_overlay section: the history node of the body temperature archetype is hidden (rm_visibility/visibility), and its protocol attribute is aliased to 'method' (rm_visibility/alias).">
+			use = <"Regression testing">
+			keywords = <"ADL", "test", "template", "rm_overlay">
+		>
+	>
+	other_details = <
+		["regression"] = <"PASS">
+	>
+	lifecycle_state = <"unmanaged">
+
+definition
+	OBSERVATION[id1.1] 	-- Body temperature (rm_overlay test)
+
+rm_overlay
+	rm_visibility = <
+		["/data[id3]"] = <
+			visibility = <"hide">
+		>
+		["/protocol"] = <
+			alias = <[local::at0.1]>
+		>
+	>
+
+terminology
+	term_definitions = <
+		["en"] = <
+			["id1.1"] = <
+				text = <"Body temperature (rm_overlay test)">
+				description = <"Body temperature, with its history hidden, and its protocol shown as 'method'.">
+			>
+			["at0.1"] = <
+				text = <"method">
+				description = <"The method of measurement: an alias of the protocol of the observation.">
+			>
+		>
+	>
