@@ -1,0 +1,73 @@
+template (adl_version=2.4.0; rm_release=1.1.0)
+	openEHR-EHR-OBSERVATION.t_default_values_test.v1.0.0
+
+specialize
+	openEHR-EHR-OBSERVATION.default_values.v1
+
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	original_author = <
+		["name"] = <"Thomas Beale">
+		["organisation"] = <"openEHR Foundation <http://www.openEHR.org>">
+		["date"] = <"2026-12-02">
+	>
+	copyright = <"Copyright © 2026 openEHR Foundation <http://www.openEHR.org>">
+	licence = <"Creative Commons CC-BY-SA <https://creativecommons.org/licenses/by-sa/3.0/>">
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"Test template for default values: the default of the tobacco product redefined (on an object with no other constraint), the default of the timing (pinned at its value in the archetype) redefined on the value itself, and the default of the weight redefined by one pinned at the path of its value from the root.">
+			use = <"Regression testing">
+			keywords = <"ADL", "test", "template", "default value">
+		>
+	>
+	other_details = <
+		["regression"] = <"PASS">
+	>
+	lifecycle_state = <"unmanaged">
+
+definition
+	OBSERVATION[id1.1] matches {	-- Default values (template)
+		/data[id2]/events[id3]/data[id4]/items matches {
+			ELEMENT[id5] matches {
+				value matches {
+					DV_TEXT[id6] matches {
+						_default = (json) {
+							"value": "Cigarettes"
+						}
+					}
+				}
+			}
+			ELEMENT[id7] matches {
+				value matches {
+					DV_CODED_TEXT[id8] matches {
+						_default = (json) {
+							"value": "3 months before",
+							"defining_code": {
+								"terminology_id": {
+									"value": "local"
+								},
+								"code_string": "at2"
+							}
+						}
+					}
+				}
+			}
+		}
+		/data[id2]/events[id3]/data[id4]/items[id9]/value/_default = (json) {
+			"magnitude": 70,
+			"units": "kg"
+		}
+	}
+
+terminology
+	term_definitions = <
+		["en"] = <
+			["id1.1"] = <
+				text = <"Default values (template)">
+				description = <"Test template for default values.">
+			>
+		>
+	>

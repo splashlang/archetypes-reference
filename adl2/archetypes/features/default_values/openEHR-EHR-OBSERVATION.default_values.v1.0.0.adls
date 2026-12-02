@@ -1,0 +1,153 @@
+archetype (adl_version=2.4.0; rm_release=1.1.0)
+	openEHR-EHR-OBSERVATION.default_values.v1.0.0
+
+language
+	original_language = <[ISO_639-1::en]>
+
+description
+	original_author = <
+		["name"] = <"Thomas Beale">
+		["organisation"] = <"openEHR Foundation <http://www.openEHR.org>">
+		["date"] = <"2026-12-02">
+	>
+	copyright = <"Copyright © 2026 openEHR Foundation <http://www.openEHR.org>">
+	licence = <"Creative Commons CC-BY-SA <https://creativecommons.org/licenses/by-sa/3.0/>">
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"Test archetype for default values (_default = (json) {...}): on objects with and without other constraints, pinned at a path below an object, of text, coded text (a local code), quantity, duration and boolean data values.">
+			use = <"Regression testing">
+			keywords = <"ADL", "test", "default value">
+		>
+	>
+	other_details = <
+		["regression"] = <"PASS">
+	>
+	lifecycle_state = <"unmanaged">
+
+definition
+	OBSERVATION[id1] matches {	-- Default values
+		data matches {
+			HISTORY[id2] matches {
+				events matches {
+					EVENT[id3] matches {	-- Any event
+						data matches {
+							ITEM_TREE[id4] matches {
+								items matches {
+									ELEMENT[id5] occurrences matches {0..1} matches {	-- Tobacco product
+										value matches {
+											DV_TEXT[id6] matches {
+												_default = (json) {
+													"value": "Snus"
+												}
+											}
+										}
+									}
+									ELEMENT[id7] occurrences matches {0..1} matches {	-- Timing
+										value matches {
+											DV_CODED_TEXT[id8] matches {
+												defining_code matches {[ac1]}
+											}
+										}
+										/value/_default = (json) {
+											"_type": "DV_CODED_TEXT",
+											"value": "At registration",
+											"defining_code": {
+												"terminology_id": {
+													"value": "local"
+												},
+												"code_string": "at1"
+											}
+										}
+									}
+									ELEMENT[id9] occurrences matches {0..1} matches {	-- Weight
+										value matches {
+											DV_QUANTITY[id10] matches {
+												[units, magnitude] matches {
+													[{"kg"}, {|0.0..500.0|}]
+												}
+												_default = (json) {
+													"magnitude": 0,
+													"units": "kg"
+												}
+											}
+										}
+									}
+									ELEMENT[id11] occurrences matches {0..1} matches {	-- Interval
+										value matches {
+											DV_DURATION[id12] matches {
+												_default = (json) {
+													"value": "P14D"
+												}
+											}
+										}
+									}
+									ELEMENT[id13] occurrences matches {0..1} matches {	-- Confirmed
+										value matches {
+											DV_BOOLEAN[id14] matches {
+												_default = (json) {
+													"value": false
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+terminology
+	term_definitions = <
+		["en"] = <
+			["id1"] = <
+				text = <"Default values">
+				description = <"Test archetype for default values.">
+			>
+			["id3"] = <
+				text = <"Any event">
+				description = <"Any event.">
+			>
+			["id5"] = <
+				text = <"Tobacco product">
+				description = <"The tobacco product used.">
+			>
+			["id7"] = <
+				text = <"Timing">
+				description = <"When the information was recorded.">
+			>
+			["id9"] = <
+				text = <"Weight">
+				description = <"The weight of the subject.">
+			>
+			["id11"] = <
+				text = <"Interval">
+				description = <"The interval to the next visit.">
+			>
+			["id13"] = <
+				text = <"Confirmed">
+				description = <"Whether the information was confirmed.">
+			>
+			["at1"] = <
+				text = <"At registration">
+				description = <"At the registration of the pregnancy.">
+			>
+			["at2"] = <
+				text = <"3 months before">
+				description = <"Three months before the pregnancy.">
+			>
+			["ac1"] = <
+				text = <"Timing values">
+				description = <"The values of the timing.">
+			>
+		>
+	>
+	value_sets = <
+		["ac1"] = <
+			id = <"ac1">
+			members = <"at1", "at2">
+		>
+	>
